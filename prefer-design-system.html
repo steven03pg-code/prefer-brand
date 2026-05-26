@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prefer — Brand Guidelines</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg:         #3D3525;
+    --bg-deep:    #2A2418;
+    --bg-mid:     #322C1D;
+    --bg-section: #352E1F;
+    --parchment:  #F2EDE3;
+    --smoke:      #8C8679;
+    --smoke-dim:  #5a5040;
+    --amber:      #D4891A;
+    --myrcene:    #4A6741;
+    --pinene:     #2E5B6E;
+    --caryophyl:  #7B3F35;
+    --linalool:   #6B5B8A;
+    --rule:       #4a4232;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; word-break: break-word; overflow-wrap: break-word; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Space Mono', monospace;
+    color: var(--parchment);
+    min-height: 100vh;
+  }
+
+  /* ── GRAIN ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* ── SIDE NAV ── */
+  .sidenav {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--bg-deep);
+    z-index: 50;
+  }
+  .sidenav-progress {
+    width: 100%;
+    background: var(--amber);
+    transition: height 0.1s;
+    height: 0%;
+  }
+
+  /* ── LAYOUT ── */
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-halftone {
+    position: absolute;
+    top: -20px; right: -30px;
+    width: 200px; height: 200px;
+    background-image: radial-gradient(circle, var(--smoke) 1px, transparent 1px);
+    background-size: 12px 12px;
+    opacity: 0.07;
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--smoke-dim);
+    margin-bottom: 20px;
+  }
+
+  .hero-wordmark {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(64px, 14vw, 96px);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  .hero-wordmark .n  { color: var(--parchment); font-style: italic; }
+  .hero-wordmark .na { color: var(--amber); font-style: normal; }
+
+  .hero-tagline {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-bottom: 28px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .hero-tag {
+    font-size: 7px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    background: var(--bg-deep);
+    color: var(--smoke-dim);
+    border-radius: 1px;
+  }
+  .hero-tag.accent {
+    background: var(--amber);
+    color: #1a1000;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 48px 0 40px;
+    border-bottom: 1px solid var(--rule);
+    opacity: 0;
+    transform: translateY(16px);
+    animation: rise 0.5s forwards;
+  }
+  .section:nth-child(2)  { animation-delay: 0.08s; }
+  .section:nth-child(3)  { animation-delay: 0.16s; }
+  .section:nth-child(4)  { animation-delay: 0.24s; }
+  .section:nth-child(5)  { animation-delay: 0.32s; }
+  .section:nth-child(6)  { animation-delay: 0.40s; }
+  .section:nth-child(7)  { animation-delay: 0.48s; }
+  .section:nth-child(8)  { animation-delay: 0.56s; }
+  .section:nth-child(9)  { animation-delay: 0.64s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+  .section-index {
+    font-size: 7px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--smoke-dim);
+    margin-bottom: 4px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--parchment);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .section-desc {
+    font-size: 8.5px;
+    color: var(--smoke-dim);
+    line-height: 1.75;
+    margin-bottom: 28px;
+    max-width: 500px;
+  }
+
+  /* ── COLOR SECTION ── */
+  .color-base-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+    margin-bottom: 3px;
+  }
+  @media (min-width: 480px) {
+    .color-base-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .color-swatch {
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .swatch-body {
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 9px 10px;
+    position: relative;
+  }
+  .swatch-body::after {
+    content: '';
+    position: absolute;
+    top: 8px; right: 8px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.18) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+  .swatch-foot {
+    background: var(--bg-deep);
+    padding: 7px 10px;
+  }
+  .sw-name {
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    position: relative; z-index: 1;
+  }
+  .sw-hex {
+    font-size: 7px;
+    opacity: 0.6;
+    letter-spacing: 0.06em;
+    position: relative; z-index: 1;
+  }
+  .sw-role {
+    font-size: 7px;
+    color: var(--smoke-dim);
+    letter-spacing: 0.08em;
+  }
+
+  .sw-tobacco   { background-color: #3D3525; border: 1px solid #5a5040; }
+  .sw-tobacco .sw-name, .sw-tobacco .sw-hex { color: var(--parchment); }
+  .sw-parchment { background-color: #F2EDE3; }
+  .sw-parchment .sw-name, .sw-parchment .sw-hex { color: #2A2418; }
+  .sw-smoke-s   { background-color: #8C8679; }
+  .sw-smoke-s .sw-name, .sw-smoke-s .sw-hex { color: var(--parchment); }
+  .sw-amber     { background-color: #D4891A; }
+  .sw-amber .sw-name, .sw-amber .sw-hex { color: #1a1000; }
+
+  /* terpene row */
+  .terpene-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+    margin-bottom: 3px;
+  }
+  @media (min-width: 480px) {
+    .terpene-row { grid-template-columns: repeat(5, 1fr); }
+  }
+
+  .terp-chip {
+    border-radius: 2px;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .terp-chip-body {
+    height: 52px;
+    display: flex;
+    align-items: flex-end;
+    padding: 7px 8px;
+  }
+  .terp-chip-foot {
+    background: var(--bg-deep);
+    padding: 6px 8px;
+    border-top: 2px solid transparent;
+  }
+  .terp-chip-name {
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .terp-chip-hex {
+    font-size: 7px;
+    color: var(--smoke-dim);
+    letter-spacing: 0.04em;
+  }
+  .terp-chip-source {
+    font-size: 6.5px;
+    color: #4a4030;
+    margin-top: 2px;
+    letter-spacing: 0.02em;
+  }
+
+  .tc-m  .terp-chip-body { background: #4A6741; }
+  .tc-li .terp-chip-body { background: #D4891A; }
+  .tc-p  .terp-chip-body { background: #2E5B6E; }
+  .tc-ca .terp-chip-body { background: #7B3F35; }
+  .tc-la .terp-chip-body { background: #6B5B8A; }
+  .tc-m  .terp-chip-foot { border-color: #4A6741; }
+  .tc-li .terp-chip-foot { border-color: #D4891A; }
+  .tc-p  .terp-chip-foot { border-color: #2E5B6E; }
+  .tc-ca .terp-chip-foot { border-color: #7B3F35; }
+  .tc-la .terp-chip-foot { border-color: #6B5B8A; }
+  .tc-m  .terp-chip-name { color: #4A6741; }
+  .tc-li .terp-chip-name { color: #D4891A; }
+  .tc-p  .terp-chip-name { color: #2E5B6E; }
+  .tc-ca .terp-chip-name { color: #7B3F35; }
+  .tc-la .terp-chip-name { color: #6B5B8A; }
+
+  /* ── TYPOGRAPHY SECTION ── */
+  .type-specimen {
+    background: var(--bg-deep);
+    border-radius: 2px;
+    padding: 24px 20px;
+    margin-bottom: 3px;
+  }
+
+  .type-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #3a3228;
+  }
+  .type-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .type-row:first-child { padding-top: 0; }
+
+  .type-meta {
+    width: 80px;
+    flex-shrink: 0;
+  }
+  .type-level {
+    font-size: 6.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--smoke-dim);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .type-spec {
+    font-size: 6.5px;
+    color: #3a3228;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+  }
+  .type-sample { flex: 1; min-width: 0; }
+
+  .ts-h1 { font-family: 'Playfair Display', serif; font-size: 36px; font-style: italic; font-weight: 400; color: var(--parchment); letter-spacing: -0.02em; line-height: 1; }
+  .ts-h2 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; font-style: italic; color: var(--parchment); letter-spacing: -0.01em; line-height: 1.2; }
+  .ts-h3 { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: var(--parchment); line-height: 1.3; }
+  .ts-body { font-family: 'Space Mono', monospace; font-size: 9px; color: var(--parchment); line-height: 1.75; letter-spacing: 0.02em; }
+  .ts-small { font-family: 'Space Mono', monospace; font-size: 8px; color: var(--smoke); line-height: 1.65; letter-spacing: 0.02em; }
+  .ts-label { font-family: 'Space Mono', monospace; font-size: 7px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; color: var(--smoke); }
+  .ts-caption { font-family: 'Space Mono', monospace; font-size: 7px; color: var(--smoke-dim); letter-spacing: 0.06em; }
+
+  /* font pairings */
+  .font-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-bottom: 20px;
+  }
+  .fp-card {
+    background: var(--bg-deep);
+    border-radius: 2px;
+    padding: 16px 14px;
+  }
+  .fp-label {
+    font-size: 7px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--smoke-dim);
+    margin-bottom: 8px;
+  }
+  .fp-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-style: italic;
+    color: var(--parchment);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .fp-body {
+    font-size: 8px;
+    color: var(--smoke);
+    line-height: 1.7;
+  }
+
+  /* ── WORDMARK SECTION ── */
+  .wm-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 16px;
+  }
+
+  .wm-card {
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .wm-stage {
+    padding: 28px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .wm-stage.dark  { background: var(--bg-deep); }
+  .wm-stage.light { background: var(--parchment); }
+
+  .wm-main {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    font-size: clamp(40px, 8vw, 60px);
+  }
+  .wm-main .n  { color: var(--parchment); font-style: italic; }
+  .wm-main .na { color: var(--amber);     font-style: normal; }
+  .wm-main .nd { color: #2A2418;          font-style: italic; }
+  .wm-main .ia { color: var(--amber);     font-style: italic; }
+
+  .wm-badge {
+    font-size: 7px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 1px;
+    align-self: flex-start;
+  }
+  .wm-badge.primary { background: var(--amber); color: #1a1000; }
+  .wm-badge.secondary { background: var(--bg-mid); color: var(--amber); border: 1px solid #5a3a10; }
+
+  .wm-footer {
+    padding: 8px 22px;
+    background: var(--bg-deep);
+    font-size: 7px;
+    color: var(--smoke-dim);
+    letter-spacing: 0.1em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .wm-footer.light-foot { background: #e6e0d4; color: #7a7060; }
+
+  /* ── COMPONENTS ── */
+  .component-group {
+    margin-bottom: 24px;
+  }
+  .comp-label {
+    font-size: 7px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--smoke-dim);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #3a3228;
+  }
+
+  /* buttons */
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 1px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.14s, background 0.14s;
+  }
+  .btn:hover { transform: scale(1.02); }
+  .btn-primary { background: var(--amber); color: #1a1000; }
+  .btn-primary:hover { background: #c07a15; }
+  .btn-secondary { background: transparent; color: var(--amber); border: 1px solid var(--amber); }
+  .btn-secondary:hover { background: var(--amber); color: #1a1000; }
+  .btn-ghost { background: var(--bg-deep); color: var(--smoke); border: 1px solid #3a3228; }
+  .btn-disabled { background: var(--smoke-dim); color: #2a2418; cursor: not-allowed; opacity: 0.6; }
+  .btn-sm { font-size: 6.5px; padding: 5px 11px; }
+
+  /* cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-bottom: 6px;
+  }
+  .card-dark {
+    background: var(--bg-deep);
+    border-radius: 2px;
+    padding: 16px 14px;
+  }
+  .card-light {
+    background: var(--parchment);
+    border-radius: 2px;
+    padding: 16px 14px;
+  }
+  .card-accent {
+    background: var(--bg-mid);
+    border-radius: 2px;
+    padding: 16px 14px;
+    border-top: 2px solid var(--amber);
+  }
+  .card-eyebrow {
+    font-size: 7px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--parchment);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .card-title.dark-text { color: var(--bg-deep); }
+  .card-body {
+    font-size: 8px;
+    color: var(--smoke);
+    line-height: 1.7;
+  }
+  .card-body.dark-text { color: #7a7060; }
+
+  /* pills */
+  .pill-row {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .pill {
+    font-size: 6.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 1px;
+    color: var(--parchment);
+  }
+  .pill.on-dark { color: #1a1000; }
+
+  /* form inputs */
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 8px;
+    max-width: 320px;
+  }
+  .input-label {
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--smoke);
+  }
+  .input-field {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    background: var(--bg-deep);
+    border: 1px solid var(--smoke-dim);
+    color: var(--parchment);
+    padding: 9px 11px;
+    border-radius: 1px;
+    outline: none;
+    transition: border-color 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .input-field::placeholder { color: var(--smoke-dim); opacity: 0.7; }
+  .input-field:focus { border-color: var(--amber); }
+  .input-field.focused { border-color: var(--amber); }
+
+  /* ── MOTION ── */
+  .motion-demo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    margin-bottom: 16px;
+  }
+  .motion-card {
+    background: var(--bg-deep);
+    border-radius: 2px;
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+  .motion-dot {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--amber);
+    opacity: 0.7;
+  }
+  .motion-card:hover .motion-dot { animation: pulse 0.4s ease-out; }
+  @keyframes pulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.25); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.7; }
+  }
+  .motion-name {
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--smoke);
+  }
+  .motion-spec {
+    font-size: 7px;
+    color: var(--smoke-dim);
+    line-height: 1.65;
+  }
+
+  /* ── VOICE & TONE ── */
+  .voice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-bottom: 16px;
+  }
+  .voice-card {
+    background: var(--bg-deep);
+    border-radius: 2px;
+    padding: 14px 14px;
+  }
+  .voice-card.use { border-top: 2px solid var(--myrcene); }
+  .voice-card.avoid { border-top: 2px solid var(--caryophyl); }
+  .voice-title {
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .voice-card.use .voice-title { color: var(--myrcene); }
+  .voice-card.avoid .voice-title { color: var(--caryophyl); }
+  .voice-item {
+    font-size: 8px;
+    color: var(--smoke-dim);
+    line-height: 1.7;
+    padding: 3px 0;
+    border-bottom: 1px solid #3a3228;
+  }
+  .voice-item:last-child { border-bottom: none; }
+
+  .copy-example {
+    background: var(--bg-deep);
+    border-radius: 2px;
+    padding: 14px 16px;
+    margin-bottom: 3px;
+    border-left: 2px solid var(--amber);
+  }
+  .copy-context {
+    font-size: 7px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+  .copy-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--parchment);
+    line-height: 1.4;
+  }
+
+  /* ── SPACING SECTION ── */
+  .spacing-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .spacing-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .spacing-block {
+    background: var(--amber);
+    opacity: 0.6;
+    border-radius: 1px;
+    width: 24px;
+  }
+  .spacing-label {
+    font-size: 7px;
+    color: var(--smoke-dim);
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+  .spacing-val {
+    font-size: 6.5px;
+    color: var(--amber);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    padding: 40px 24px 40px;
+    text-align: center;
+    border-top: 1px solid var(--rule);
+  }
+  .footer-wm {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-style: italic;
+    color: var(--smoke-dim);
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .footer-wm .na { color: var(--amber); font-style: normal; }
+  .footer-meta {
+    font-size: 7px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #3a3228;
+  }
+</style>
+</head>
+<body>
+
+<div class="sidenav"><div class="sidenav-progress" id="progress"></div></div>
+
+<div class="wrap">
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="hero-halftone"></div>
+    <div class="hero-eyebrow">Brand Guidelines · v2.1 · 2026</div>
+    <div class="hero-wordmark">
+      <span class="n">p</span><span class="na">r</span><span class="n">efer</span>
+    </div>
+    <div class="hero-tagline">Terpene-first cannabis intelligence</div>
+    <div class="hero-meta">
+      <span class="hero-tag accent">Primary Wordmark</span>
+      <span class="hero-tag">Dark Tobacco Base</span>
+      <span class="hero-tag">Limonene Amber Accent</span>
+      <span class="hero-tag">Playfair Display + Space Mono</span>
+    </div>
+  </div>
+
+  <!-- ── 01 BRAND POSITIONING ── -->
+  <div class="section">
+    <div class="section-index">01 — Brand</div>
+    <div class="section-title">Positioning</div>
+    <div class="section-desc">Prefer exists because indica and sativa labels are scientifically meaningless. Research from Russo, Watts, Schwabe, and Smith confirms that cannabis effects are driven by terpene content, not plant morphology. Prefer builds its entire identity on that truth.</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;">
+      <div style="background:var(--bg-deep);border-radius:2px;padding:16px 14px;border-top:2px solid var(--amber);">
+        <div style="font-size:7px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;">Mission</div>
+        <div style="font-size:8.5px;color:var(--smoke);line-height:1.75;">Give cannabis consumers the scientific language to understand what they're actually choosing. Terpenes over labels. Knowledge over guesswork.</div>
+      </div>
+      <div style="background:var(--bg-deep);border-radius:2px;padding:16px 14px;border-top:2px solid var(--myrcene);">
+        <div style="font-size:7px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--myrcene);margin-bottom:8px;">Positioning</div>
+        <div style="font-size:8.5px;color:var(--smoke);line-height:1.75;">Cannabis connoisseur intelligence. Not a dispensary. Not a lifestyle brand. A reference tool for people who want to actually know what they're consuming.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 02 COLOR ── -->
+  <div class="section">
+    <div class="section-index">02 — Color</div>
+    <div class="section-title">Color System</div>
+    <div class="section-desc">Every color in this system has a botanical source. Nothing was invented for aesthetic reasons alone. The base palette uses four colors; the terpene palette adds five character accents, each sourced from the natural plant where that terpene occurs.</div>
+
+    <div style="font-size:7px;letter-spacing:0.22em;text-transform:uppercase;color:var(--smoke-dim);margin-bottom:8px;">Base Palette</div>
+    <div class="color-base-grid" style="margin-bottom:20px;">
+      <div class="color-swatch">
+        <div class="swatch-body sw-tobacco">
+          <div class="sw-name">Dark Tobacco</div>
+          <div class="sw-hex">#3D3525</div>
+        </div>
+        <div class="swatch-foot"><div class="sw-role">Background</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-body sw-parchment">
+          <div class="sw-name">Parchment</div>
+          <div class="sw-hex">#F2EDE3</div>
+        </div>
+        <div class="swatch-foot"><div class="sw-role">Light Surface</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-body sw-smoke-s">
+          <div class="sw-name">Smoke</div>
+          <div class="sw-hex">#8C8679</div>
+        </div>
+        <div class="swatch-foot"><div class="sw-role">Secondary Text</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-body sw-amber">
+          <div class="sw-name">Limonene Amber</div>
+          <div class="sw-hex">#D4891A</div>
+        </div>
+        <div class="swatch-foot"><div class="sw-role">Primary Accent</div></div>
+      </div>
+    </div>
+
+    <div style="font-size:7px;letter-spacing:0.22em;text-transform:uppercase;color:var(--smoke-dim);margin-bottom:8px;">Terpene Character Colors</div>
+    <div class="terpene-row">
+      <div class="terp-chip tc-m">
+        <div class="terp-chip-body"></div>
+        <div class="terp-chip-foot">
+          <div class="terp-chip-name">Myrcene</div>
+          <div class="terp-chip-hex">#4A6741</div>
+          <div class="terp-chip-source">Hops · Mango</div>
+        </div>
+      </div>
+      <div class="terp-chip tc-li">
+        <div class="terp-chip-body"></div>
+        <div class="terp-chip-foot">
+          <div class="terp-chip-name">Limonene</div>
+          <div class="terp-chip-hex">#D4891A</div>
+          <div class="terp-chip-source">Citrus rind</div>
+        </div>
+      </div>
+      <div class="terp-chip tc-p">
+        <div class="terp-chip-body"></div>
+        <div class="terp-chip-foot">
+          <div class="terp-chip-name">Pinene</div>
+          <div class="terp-chip-hex">#2E5B6E</div>
+          <div class="terp-chip-source">Pine · Rosemary</div>
+        </div>
+      </div>
+      <div class="terp-chip tc-ca">
+        <div class="terp-chip-body"></div>
+        <div class="terp-chip-foot">
+          <div class="terp-chip-name">Caryophyl.</div>
+          <div class="terp-chip-hex">#7B3F35</div>
+          <div class="terp-chip-source">Black pepper</div>
+        </div>
+      </div>
+      <div class="terp-chip tc-la">
+        <div class="terp-chip-body"></div>
+        <div class="terp-chip-foot">
+          <div class="terp-chip-name">Linalool</div>
+          <div class="terp-chip-hex">#6B5B8A</div>
+          <div class="terp-chip-source">Lavender</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 03 TYPOGRAPHY ── -->
+  <div class="section">
+    <div class="section-index">03 — Typography</div>
+    <div class="section-title">Type System</div>
+    <div class="section-desc">Two typefaces. Playfair Display carries editorial authority, headlines, and the wordmark. Space Mono carries interface copy, labels, and data with scientific precision. No substitutes.</div>
+
+    <div class="font-pair">
+      <div class="fp-card">
+        <div class="fp-label">Display — Playfair Display</div>
+        <div class="fp-display">Prefer.</div>
+        <div class="fp-body">Headlines, wordmark, editorial<br>Weight: 400 · 700 · Italic variants</div>
+      </div>
+      <div class="fp-card">
+        <div class="fp-label">Body & UI — Space Mono</div>
+        <div style="font-size:18px;font-weight:700;color:var(--parchment);letter-spacing:-0.01em;margin-bottom:6px;line-height:1;">prefer.</div>
+        <div class="fp-body">Labels, body text, data, captions<br>Weight: 400 · 700 · No italic</div>
+      </div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-level">H1 Display</span>
+          <span class="type-spec">52–84px / Italic / –0.025em</span>
+        </div>
+        <div class="type-sample"><span class="ts-h1">prefer</span></div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-level">H2</span>
+          <span class="type-spec">22–36px / Italic / –0.01em</span>
+        </div>
+        <div class="type-sample"><span class="ts-h2">Terpene-first</span></div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-level">H3</span>
+          <span class="type-spec">14–18px / Bold / 0em</span>
+        </div>
+        <div class="type-sample"><span class="ts-h3">Strain Profile</span></div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-level">Body</span>
+          <span class="type-spec">9–10px / Regular / 0.02em</span>
+        </div>
+        <div class="type-sample"><span class="ts-body">Indica and sativa labels tell you nothing. Terpenes tell you everything.</span></div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-level">Body Small</span>
+          <span class="type-spec">8px / Regular / 0.02em</span>
+        </div>
+        <div class="type-sample"><span class="ts-small">High myrcene with supporting pinene. Earthy, sedative. Evening use.</span></div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-level">Label</span>
+          <span class="type-spec">7px / Bold / 0.24em / Caps</span>
+        </div>
+        <div class="type-sample"><span class="ts-label">Terpene Profile</span></div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-level">Caption</span>
+          <span class="type-spec">7px / Regular / 0.06em</span>
+        </div>
+        <div class="type-sample"><span class="ts-caption">Last logged 2 days ago · Blue Dream · #4A6741</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 04 WORDMARK ── -->
+  <div class="section">
+    <div class="section-index">04 — Wordmark</div>
+    <div class="section-title">Logo & Wordmark</div>
+    <div class="section-desc">The wordmark encodes the brand's double-read intentionally. The upright amber "r" breaks the italic flow. Your eye reads "reefer" forward from that break point. The secondary version accents "pre" in amber, nudging the phonetic read toward "preefer."</div>
+
+    <div class="wm-showcase">
+
+      <div class="wm-card">
+        <div class="wm-stage dark">
+          <div class="wm-main">
+            <span class="n">p</span><span class="na">r</span><span class="n">efer</span>
+          </div>
+          <span class="wm-badge primary">Primary</span>
+        </div>
+        <div class="wm-footer">
+          <span>All italic · First R upright amber</span>
+          <span>On dark tobacco</span>
+        </div>
+      </div>
+
+      <div class="wm-card">
+        <div class="wm-stage light">
+          <div class="wm-main">
+            <span class="nd">p</span><span class="na">r</span><span class="nd">efer</span>
+          </div>
+          <span class="wm-badge primary">Primary</span>
+        </div>
+        <div class="wm-footer light-foot">
+          <span>All italic · First R upright amber</span>
+          <span>On parchment</span>
+        </div>
+      </div>
+
+      <div class="wm-card">
+        <div class="wm-stage dark">
+          <div class="wm-main">
+            <span class="ia">p</span><span class="ia">r</span><span class="ia">e</span><span class="n">fer</span>
+          </div>
+          <span class="wm-badge secondary">Secondary</span>
+        </div>
+        <div class="wm-footer">
+          <span>PRE cluster in amber · "preefer" phonetic nod</span>
+          <span>On dark tobacco</span>
+        </div>
+      </div>
+
+      <div class="wm-card">
+        <div class="wm-stage light">
+          <div class="wm-main">
+            <span class="ia">p</span><span class="ia">r</span><span class="ia">e</span><span class="nd">fer</span>
+          </div>
+          <span class="wm-badge secondary">Secondary</span>
+        </div>
+        <div class="wm-footer light-foot">
+          <span>PRE cluster in amber · "preefer" phonetic nod</span>
+          <span>On parchment</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="background:var(--bg-deep);border-radius:2px;padding:12px 14px;font-size:7.5px;color:var(--smoke-dim);line-height:1.75;">
+      <span style="font-size:7px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--smoke);display:block;margin-bottom:4px;">Rules</span>
+      Minimum wordmark size: 40px. Never rotate, skew, or condense. Never apply drop shadows or glows. Clear space = 20% of wordmark height on all sides. Amber accent is always Limonene Amber (#D4891A) — never substitute.
+    </div>
+  </div>
+
+  <!-- ── 05 COMPONENTS ── -->
+  <div class="section">
+    <div class="section-index">05 — Components</div>
+    <div class="section-title">UI Components</div>
+    <div class="section-desc">All components use 1–2px border radius (never pill), Space Mono for labels, and the 4px spacing grid. Limonene Amber is the only accent color used in interactive states.</div>
+
+    <div class="component-group">
+      <div class="comp-label">Buttons</div>
+      <div class="btn-row">
+        <button class="btn btn-primary">Log this strain</button>
+        <button class="btn btn-secondary">View profile</button>
+        <button class="btn btn-ghost">Filter</button>
+        <button class="btn btn-disabled" disabled>Unavailable</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-sm">Add terpene</button>
+        <button class="btn btn-secondary btn-sm">Export</button>
+      </div>
+    </div>
+
+    <div class="component-group">
+      <div class="comp-label">Cards</div>
+      <div class="card-grid">
+        <div class="card-dark">
+          <div class="card-eyebrow">Myrcene dominant</div>
+          <div class="card-title">Blue Dream</div>
+          <div class="card-body">Earthy, sedative. High myrcene with supporting pinene. Evening use.</div>
+          <div class="pill-row">
+            <div class="pill" style="background:#4A6741;">Myrcene</div>
+            <div class="pill" style="background:#D4891A;" class="on-dark">Limonene</div>
+          </div>
+        </div>
+        <div class="card-accent">
+          <div class="card-eyebrow">Featured strain</div>
+          <div class="card-title">OG Kush</div>
+          <div class="card-body">Complex profile. Caryophyllene and myrcene balanced. Full body effect.</div>
+          <div class="pill-row">
+            <div class="pill" style="background:#7B3F35;">Caryophyl.</div>
+            <div class="pill" style="background:#4A6741;">Myrcene</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-light" style="border-radius:2px;">
+        <div class="card-eyebrow">Strain card on light</div>
+        <div class="card-title dark-text">Know what you're choosing.</div>
+        <div class="card-body dark-text">Terpenes tell you everything indica and sativa labels can't. Log what you consume, learn what you prefer.</div>
+        <div class="pill-row">
+          <div class="pill" style="background:#4A6741;">Myrcene</div>
+          <div class="pill" style="background:#D4891A;color:#1a1000;">Limonene</div>
+          <div class="pill" style="background:#2E5B6E;">Pinene</div>
+          <div class="pill" style="background:#6B5B8A;">Linalool</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="component-group">
+      <div class="comp-label">Form Inputs</div>
+      <div class="input-group">
+        <label class="input-label">Strain name</label>
+        <input class="input-field" type="text" placeholder="e.g. Blue Dream" />
+      </div>
+      <div class="input-group">
+        <label class="input-label">Dominant terpene</label>
+        <input class="input-field focused" type="text" value="Myrcene" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 06 SPACING ── -->
+  <div class="section">
+    <div class="section-index">06 — Spacing</div>
+    <div class="section-title">Spacing Grid</div>
+    <div class="section-desc">Base unit is 4px. All spacing, padding, and margin values are multiples of 4. This creates consistent rhythm across the whole interface.</div>
+
+    <div class="spacing-row">
+      <div class="spacing-item">
+        <div class="spacing-block" style="height:4px;"></div>
+        <div class="spacing-label">xs</div>
+        <div class="spacing-val">4px</div>
+      </div>
+      <div class="spacing-item">
+        <div class="spacing-block" style="height:8px;"></div>
+        <div class="spacing-label">sm</div>
+        <div class="spacing-val">8px</div>
+      </div>
+      <div class="spacing-item">
+        <div class="spacing-block" style="height:16px;"></div>
+        <div class="spacing-label">md</div>
+        <div class="spacing-val">16px</div>
+      </div>
+      <div class="spacing-item">
+        <div class="spacing-block" style="height:24px;"></div>
+        <div class="spacing-label">lg</div>
+        <div class="spacing-val">24px</div>
+      </div>
+      <div class="spacing-item">
+        <div class="spacing-block" style="height:36px;"></div>
+        <div class="spacing-label">xl</div>
+        <div class="spacing-val">36px</div>
+      </div>
+      <div class="spacing-item">
+        <div class="spacing-block" style="height:48px;"></div>
+        <div class="spacing-label">2xl</div>
+        <div class="spacing-val">48px</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 07 MOTION ── -->
+  <div class="section">
+    <div class="section-index">07 — Motion</div>
+    <div class="section-title">Animation Principles</div>
+    <div class="section-desc">Animations support comprehension, never distract from it. Hover over the cards below to see the interaction states. All animations respect prefers-reduced-motion.</div>
+
+    <div class="motion-demo">
+      <div class="motion-card">
+        <div class="motion-dot"></div>
+        <div class="motion-name">Entrance</div>
+        <div class="motion-spec">translateY 12px → 0<br>0.4s ease-out<br>Stagger 80ms</div>
+      </div>
+      <div class="motion-card">
+        <div class="motion-dot"></div>
+        <div class="motion-name">Hover</div>
+        <div class="motion-spec">scale 1 → 1.02<br>0.14s ease-out<br>Hover over dot</div>
+      </div>
+      <div class="motion-card">
+        <div class="motion-dot"></div>
+        <div class="motion-name">Fade</div>
+        <div class="motion-spec">opacity 0 → 1<br>0.3s ease-in-out<br>Secondary elements</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 08 VOICE & TONE ── -->
+  <div class="section">
+    <div class="section-index">08 — Voice</div>
+    <div class="section-title">Voice & Tone</div>
+    <div class="section-desc">Prefer sounds like someone who knows cannabis from both the science and the culture. Confident in the research. Fluent in the vernacular. Never trying too hard.</div>
+
+    <div class="voice-grid">
+      <div class="voice-card use">
+        <div class="voice-title">Use these words</div>
+        <div class="voice-item">Terpene, profile, character</div>
+        <div class="voice-item">Log, preference, connoisseur</div>
+        <div class="voice-item">Effect, botanical, strain</div>
+        <div class="voice-item">Clarity, intention, choice</div>
+        <div class="voice-item">Cannabis</div>
+      </div>
+      <div class="voice-card avoid">
+        <div class="voice-title">Avoid these words</div>
+        <div class="voice-item">Sativa, indica (scientifically meaningless)</div>
+        <div class="voice-item">Get high, stoned, buzz</div>
+        <div class="voice-item">Medicinal (regulatory risk)</div>
+        <div class="voice-item">Marijuana (dated)</div>
+        <div class="voice-item">Weed (too casual)</div>
+      </div>
+    </div>
+
+    <div class="copy-example">
+      <div class="copy-context">Strain card</div>
+      <div class="copy-text">"High myrcene with supporting pinene. Earthy, sedative. Evening use."</div>
+    </div>
+    <div class="copy-example">
+      <div class="copy-context">Editorial headline</div>
+      <div class="copy-text">"Why sativa and indica are lies."</div>
+    </div>
+    <div class="copy-example">
+      <div class="copy-context">App CTA</div>
+      <div class="copy-text">"Log this strain."</div>
+    </div>
+  </div>
+
+  <!-- ── 09 TEXTURE ── -->
+  <div class="section">
+    <div class="section-index">09 — Texture</div>
+    <div class="section-title">Visual Details</div>
+    <div class="section-desc">Three recurring visual details give the brand its tactile, printed-matter quality. Grain, halftone, and sharp borders together create the zine aesthetic without requiring illustration.</div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;">
+      <div style="background:var(--bg-deep);border-radius:2px;padding:16px 12px;">
+        <div style="font-size:7px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--smoke);margin-bottom:8px;">Grain Overlay</div>
+        <div style="font-size:8px;color:var(--smoke-dim);line-height:1.7;">SVG fractal noise. 4–7% opacity on dark, 3–5% on light. Applied fixed to all backgrounds.</div>
+      </div>
+      <div style="background:var(--bg-deep);border-radius:2px;padding:16px 12px;position:relative;overflow:hidden;">
+        <div style="position:absolute;bottom:-10px;right:-10px;width:80px;height:80px;background-image:radial-gradient(circle,var(--smoke) 1px,transparent 1px);background-size:9px 9px;opacity:0.12;"></div>
+        <div style="font-size:7px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--smoke);margin-bottom:8px;">Halftone</div>
+        <div style="font-size:8px;color:var(--smoke-dim);line-height:1.7;">Dot pattern, bottom-right corner. 6–8% opacity. Botanical print press reference.</div>
+      </div>
+      <div style="background:var(--bg-deep);border-radius:2px;padding:16px 12px;">
+        <div style="font-size:7px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--smoke);margin-bottom:8px;">Border Radius</div>
+        <div style="font-size:8px;color:var(--smoke-dim);line-height:1.7;">1–2px only. Never pill buttons. Never 8px+. Sharp edges reinforce the editorial, intentional feel.</div>
+        <div style="display:flex;gap:6px;margin-top:10px;align-items:center;">
+          <div style="width:28px;height:20px;background:var(--amber);border-radius:1px;"></div>
+          <div style="width:28px;height:20px;background:var(--smoke-dim);border-radius:2px;"></div>
+          <div style="width:28px;height:20px;background:var(--bg);border:1px solid var(--smoke-dim);border-radius:1px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── FOOTER ── -->
+<div class="doc-footer">
+  <div class="footer-wm">p<span class="na">r</span>efer</div>
+  <div class="footer-meta">Brand Guidelines v2.1 · 2026 · Terpene-first cannabis intelligence</div>
+</div>
+
+<script>
+  // scroll progress bar
+  window.addEventListener('scroll', () => {
+    const el = document.getElementById('progress');
+    const h = document.documentElement;
+    const pct = (h.scrollTop || document.body.scrollTop) / ((h.scrollHeight || document.body.scrollHeight) - h.clientHeight) * 100;
+    el.style.height = pct + '%';
+  });
+</script>
+
+</body>
+</html>

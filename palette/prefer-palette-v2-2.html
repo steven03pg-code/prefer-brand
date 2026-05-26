@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prefer — Brand Palette v2.2</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap');
+
+  /* ── TOKENS ── */
+  :root {
+    --bg:         #3D3525;
+    --bg-deep:    #2A2418;
+    --bg-mid:     #332D1E;
+    --parchment:  #F2EDE3;
+    --smoke:      #8C8679;
+    --amber:      #D4891A;
+    --myrcene:    #4A6741;
+    --pinene:     #2E5B6E;
+    --caryophyl:  #7B3F35;
+    --linalool:   #6B5B8A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; word-break: break-word; overflow-wrap: break-word; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Space Mono', monospace;
+    color: var(--parchment);
+    min-height: 100vh;
+    padding: 36px 20px 60px;
+  }
+
+  /* grain */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.45;
+  }
+
+  /* halftone corner */
+  .halftone {
+    position: fixed;
+    bottom: -50px; right: -50px;
+    width: 260px; height: 260px;
+    background-image: radial-gradient(circle, var(--smoke) 1.2px, transparent 1.2px);
+    background-size: 14px 14px;
+    opacity: 0.07;
+    pointer-events: none;
+  }
+
+  /* ── WORDMARK ── */
+  .wordmark {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 11vw, 84px);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+  .wordmark em { font-style: italic; color: var(--amber); }
+
+  .tagline {
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-bottom: 8px;
+  }
+
+  .vtag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    background: var(--bg-deep);
+    color: var(--amber);
+    border-radius: 1px;
+    margin-bottom: 48px;
+  }
+  .vtag span { color: #4a4030; }
+
+  /* ── SECTION ── */
+  .sec-label {
+    font-size: 8px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    padding-top: 18px;
+    border-top: 1px solid #4e4535;
+    margin-bottom: 5px;
+  }
+  .sec-why {
+    font-size: 9px;
+    color: #6a5e4a;
+    line-height: 1.7;
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── BASE PALETTE — 4 SWATCHES ── */
+  .base-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 3px;
+  }
+  @media (min-width: 500px) {
+    .base-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .bs {
+    height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px 11px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.14s;
+    cursor: default;
+  }
+  .bs:hover { transform: scale(1.03); z-index: 2; position: relative; }
+
+  /* individual bg colors — inline, no class conflict */
+  .bs-tobacco   { background-color: #3D3525; border: 1px solid #5a5040; }
+  .bs-parchment { background-color: #F2EDE3; }
+  .bs-smoke     { background-color: #8C8679; }
+  .bs-amber     { background-color: #D4891A; }
+
+  .bs-dot {
+    position: absolute;
+    top: 10px; right: 10px;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+
+  .bs-name {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+    position: relative; z-index: 1;
+  }
+  .bs-hex {
+    font-size: 8px;
+    letter-spacing: 0.06em;
+    position: relative; z-index: 1;
+    opacity: 0.7;
+  }
+
+  /* text colors per swatch */
+  .bs-tobacco .bs-name,
+  .bs-tobacco .bs-hex  { color: #F2EDE3; }
+  .bs-parchment .bs-name,
+  .bs-parchment .bs-hex { color: #2A2418; }
+  .bs-smoke .bs-name,
+  .bs-smoke .bs-hex    { color: #F2EDE3; }
+  .bs-amber .bs-name,
+  .bs-amber .bs-hex    { color: #1a1000; }
+
+  /* ── BASE RATIONALE ── */
+  .base-rat {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+    margin-bottom: 40px;
+  }
+  @media (min-width: 500px) {
+    .base-rat { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .rat {
+    background: var(--bg-deep);
+    padding: 9px 10px;
+    border-radius: 1px;
+    border-top: 2px solid #3a3228;
+  }
+  .rat.is-accent { border-top-color: var(--amber); }
+
+  .rat-title {
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-bottom: 5px;
+    display: block;
+    line-height: 1.5;
+  }
+  .rat.is-accent .rat-title { color: var(--amber); }
+
+  .rat-body {
+    font-size: 7.5px;
+    color: #5e5442;
+    line-height: 1.65;
+  }
+
+  /* ── TERPENE CARDS ── */
+  .terp-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 3px;
+  }
+
+  .tc {
+    display: flex;
+    align-items: stretch;
+    border-radius: 2px;
+    overflow: hidden;
+    min-height: 86px;
+    opacity: 0;
+    transform: translateX(-18px);
+    animation: reveal 0.4s forwards;
+  }
+  .tc:nth-child(1) { animation-delay: 0.05s; }
+  .tc:nth-child(2) { animation-delay: 0.14s; }
+  .tc:nth-child(3) { animation-delay: 0.23s; }
+  .tc:nth-child(4) { animation-delay: 0.32s; }
+  .tc:nth-child(5) { animation-delay: 0.41s; }
+  @keyframes reveal { to { opacity: 1; transform: translateX(0); } }
+
+  .tc-icon {
+    width: 76px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-style: italic;
+    color: var(--parchment);
+    position: relative;
+  }
+  .tc-icon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.12);
+  }
+
+  .tc-body {
+    flex: 1;
+    background: var(--bg-mid);
+    padding: 13px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .tc-glow {
+    position: absolute;
+    right: -24px; top: 50%;
+    transform: translateY(-50%);
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    opacity: 0.09;
+  }
+
+  .tc-name {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  .tc-badge {
+    font-size: 6.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 1px;
+    background: var(--amber);
+    color: #1a1000;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .tc-effect {
+    font-size: 8.5px;
+    color: var(--smoke);
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+  }
+  .tc-why {
+    font-size: 7.5px;
+    color: #5a5040;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .tc-hex {
+    width: 68px;
+    flex-shrink: 0;
+    background: var(--bg-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    color: var(--smoke);
+    letter-spacing: 0.06em;
+  }
+
+  /* terpene icon bg colors */
+  .tc-m  .tc-icon { background: #4A6741; }
+  .tc-li .tc-icon { background: #D4891A; }
+  .tc-p  .tc-icon { background: #2E5B6E; }
+  .tc-ca .tc-icon { background: #7B3F35; }
+  .tc-la .tc-icon { background: #6B5B8A; }
+
+  .tc-li .tc-icon { color: #1a1000; }
+
+  /* terpene name colors */
+  .tc-m  .tc-name { color: #4A6741; }
+  .tc-li .tc-name { color: #D4891A; }
+  .tc-p  .tc-name { color: #2E5B6E; }
+  .tc-ca .tc-name { color: #7B3F35; }
+  .tc-la .tc-name { color: #6B5B8A; }
+
+  /* glow colors */
+  .tc-m  .tc-glow { background: #4A6741; }
+  .tc-li .tc-glow { background: #D4891A; }
+  .tc-p  .tc-glow { background: #2E5B6E; }
+  .tc-ca .tc-glow { background: #7B3F35; }
+  .tc-la .tc-glow { background: #6B5B8A; }
+
+  /* ── TERPENE RATIONALE CHIPS ── */
+  .terp-rat {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    margin-bottom: 40px;
+  }
+  @media (min-width: 600px) {
+    .terp-rat { grid-template-columns: repeat(5, 1fr); }
+  }
+
+  .trat {
+    background: var(--bg-deep);
+    padding: 8px 9px;
+    border-radius: 1px;
+    border-top: 2px solid;
+    font-size: 7.5px;
+    color: #5a5040;
+    line-height: 1.6;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  .trat strong {
+    display: block;
+    font-size: 7px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .trat-m  { border-color: #4A6741; }  .trat-m  strong { color: #4A6741; }
+  .trat-li { border-color: #D4891A; }  .trat-li strong { color: #D4891A; }
+  .trat-p  { border-color: #2E5B6E; }  .trat-p  strong { color: #2E5B6E; }
+  .trat-ca { border-color: #7B3F35; }  .trat-ca strong { color: #7B3F35; }
+  .trat-la { border-color: #6B5B8A; }  .trat-la strong { color: #6B5B8A; }
+
+  /* ── LIGHT SURFACE DEMO ── */
+  .light-card {
+    background: var(--parchment);
+    border-radius: 2px;
+    padding: 22px 20px;
+    margin-bottom: 6px;
+  }
+  .light-eyebrow {
+    font-size: 7px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 10px;
+  }
+  .light-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2A2418;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .light-body {
+    font-size: 9.5px;
+    color: #7a7060;
+    line-height: 1.75;
+    margin-bottom: 16px;
+    max-width: 400px;
+  }
+  .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    padding: 4px 11px;
+    border-radius: 1px;
+    font-size: 7.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .p-m  { background: #4A6741; color: #F2EDE3; }
+  .p-li { background: #D4891A; color: #1a1000; }
+  .p-p  { background: #2E5B6E; color: #F2EDE3; }
+  .p-ca { background: #7B3F35; color: #F2EDE3; }
+  .p-la { background: #6B5B8A; color: #F2EDE3; }
+
+  .light-note {
+    background: #e6e0d4;
+    border-radius: 1px;
+    padding: 9px 11px;
+    font-size: 7.5px;
+    color: #7a7060;
+    line-height: 1.65;
+    margin-bottom: 40px;
+  }
+  .light-note strong { color: #3D3525; font-size: 7px; letter-spacing: 0.18em; text-transform: uppercase; }
+
+  /* ── FULL SUMMARY ── */
+  .sum-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+    margin-bottom: 40px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  @media (min-width: 600px) {
+    .sum-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .sum-cell {
+    background: var(--bg-deep);
+    padding: 13px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .sum-dot {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    margin-bottom: 5px;
+    flex-shrink: 0;
+  }
+  .sum-role {
+    font-size: 7px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--smoke);
+  }
+  .sum-name {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--parchment);
+    letter-spacing: 0.04em;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  .sum-hex { font-size: 8px; color: #5a5040; letter-spacing: 0.05em; }
+  .sum-desc { font-size: 7.5px; color: #4e4535; line-height: 1.55; margin-top: 2px; }
+
+  /* ── FOOTER ── */
+  .footer {
+    font-size: 8px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #4a4030;
+    text-align: center;
+    padding-top: 22px;
+    border-top: 1px solid #4e4535;
+  }
+</style>
+</head>
+<body>
+
+<div class="halftone"></div>
+
+<!-- WORDMARK -->
+<div class="wordmark">pre<em>f</em>er</div>
+<div class="tagline">Terpene-first cannabis intelligence</div>
+<div class="vtag">Brand Palette v2.2 <span>·</span> Dark Tobacco Base</div>
+
+<!-- ── BASE PALETTE ── -->
+<div class="sec-label">Base Palette</div>
+<div class="sec-why">Four foundational colors. Limonene Amber is both the primary brand accent and the Limonene terpene character — one color doing two jobs intentionally.</div>
+
+<div class="base-grid">
+  <div class="bs bs-tobacco">
+    <div class="bs-dot"></div>
+    <div class="bs-name">Dark Tobacco</div>
+    <div class="bs-hex">#3D3525</div>
+  </div>
+  <div class="bs bs-parchment">
+    <div class="bs-dot"></div>
+    <div class="bs-name">Parchment</div>
+    <div class="bs-hex">#F2EDE3</div>
+  </div>
+  <div class="bs bs-smoke">
+    <div class="bs-dot"></div>
+    <div class="bs-name">Smoke</div>
+    <div class="bs-hex">#8C8679</div>
+  </div>
+  <div class="bs bs-amber">
+    <div class="bs-dot"></div>
+    <div class="bs-name">Limonene Amber</div>
+    <div class="bs-hex">#D4891A</div>
+  </div>
+</div>
+
+<div class="base-rat">
+  <div class="rat">
+    <span class="rat-title">Dark Tobacco · Background</span>
+    <div class="rat-body">Warm espresso-brown. References aged resin, pressed hash, dried botanicals. Rich enough to feel premium, warm enough to actually read on screen unlike pure black.</div>
+  </div>
+  <div class="rat">
+    <span class="rat-title">Parchment · Light Surface</span>
+    <div class="rat-body">Off-white pulled warm to stay harmonious with the tobacco base. Feels like quality paper stock. Used for cards, strain sheets, editorial sections.</div>
+  </div>
+  <div class="rat">
+    <span class="rat-title">Smoke · Secondary Text</span>
+    <div class="rat-body">The mid-tone bridge between tobacco and parchment. Captions, labels, dividers. The visual haze between dark and light.</div>
+  </div>
+  <div class="rat is-accent">
+    <span class="rat-title">Limonene Amber · Primary Accent</span>
+    <div class="rat-body">Every CTA, button, link, and the italic in the wordmark. Also the Limonene terpene character. The brand's action color is directly tied to the science. One color, two roles.</div>
+  </div>
+</div>
+
+<!-- ── TERPENE CHARACTERS ── -->
+<div class="sec-label">Terpene Character Accents</div>
+<div class="sec-why">Five accent colors pulled from the natural botanical source of each terpene. Every hex has a receipt. Limonene is marked as primary accent where it appears.</div>
+
+<div class="terp-grid">
+
+  <div class="tc tc-m">
+    <div class="tc-icon">M</div>
+    <div class="tc-body">
+      <div class="tc-glow"></div>
+      <div class="tc-name">Myrcene</div>
+      <div class="tc-effect">Earthy · Sedative · The deep couch</div>
+      <div class="tc-why">Deep forest green. Natural sources: hops, mango skin, bay laurel. All deep green plants. The sedative, grounding effect maps directly to this dark rooted color.</div>
+    </div>
+    <div class="tc-hex">#4A6741</div>
+  </div>
+
+  <div class="tc tc-li">
+    <div class="tc-icon">L</div>
+    <div class="tc-body">
+      <div class="tc-glow"></div>
+      <div class="tc-name">Limonene <span class="tc-badge">★ Primary Accent</span></div>
+      <div class="tc-effect">Citrus · Uplifting · The room opener</div>
+      <div class="tc-why">Warm amber-orange from citrus rind and cold-pressed lemon oil. The brand's most active color. Uplifting effect maps to this warm, energetic tone.</div>
+    </div>
+    <div class="tc-hex">#D4891A</div>
+  </div>
+
+  <div class="tc tc-p">
+    <div class="tc-icon">P</div>
+    <div class="tc-body">
+      <div class="tc-glow"></div>
+      <div class="tc-name">Pinene</div>
+      <div class="tc-effect">Forest · Clear-headed · The memory keeper</div>
+      <div class="tc-why">Cool spruce teal. Most abundant terpene in nature, dominant in pine, rosemary, eucalyptus. Sharp, clear, precise — like forest air.</div>
+    </div>
+    <div class="tc-hex">#2E5B6E</div>
+  </div>
+
+  <div class="tc tc-ca">
+    <div class="tc-icon">C</div>
+    <div class="tc-body">
+      <div class="tc-glow"></div>
+      <div class="tc-name">Caryophyllene</div>
+      <div class="tc-effect">Spicy · Warming · The body worker</div>
+      <div class="tc-why">Burnt sienna-red from black pepper, cloves, cinnamon bark. The only terpene binding CB2 receptors directly. Deep, warming, spiced.</div>
+    </div>
+    <div class="tc-hex">#7B3F35</div>
+  </div>
+
+  <div class="tc tc-la">
+    <div class="tc-icon">L</div>
+    <div class="tc-body">
+      <div class="tc-glow"></div>
+      <div class="tc-name">Linalool</div>
+      <div class="tc-effect">Floral · Soft · The closer</div>
+      <div class="tc-why">Dusty violet from lavender. Muted and desaturated so it reads botanical, not candy. The soft wind-down effect maps to this quiet receding hue.</div>
+    </div>
+    <div class="tc-hex">#6B5B8A</div>
+  </div>
+
+</div>
+
+<div class="terp-rat">
+  <div class="trat trat-m"><strong>Myrcene</strong>Hops · Mango · Bay Laurel. Deep green, grounded.</div>
+  <div class="trat trat-li"><strong>Limonene</strong>Citrus rind · Lemon oil. Primary action color.</div>
+  <div class="trat trat-p"><strong>Pinene</strong>Pine · Rosemary. Cool teal, sharp clarity.</div>
+  <div class="trat trat-ca"><strong>Caryophyllene</strong>Black pepper · Cloves. Spiced red-brown.</div>
+  <div class="trat trat-la"><strong>Linalool</strong>Lavender. Dusty violet, soft wind-down.</div>
+</div>
+
+<!-- ── LIGHT SURFACE ── -->
+<div class="sec-label">On Light — Parchment Surface</div>
+
+<div class="light-card">
+  <div class="light-eyebrow">Strain card example</div>
+  <div class="light-heading">Know what you're<br>actually choosing.</div>
+  <div class="light-body">Indica and sativa labels tell you nothing. Terpenes tell you everything. Log what you consume, learn what you prefer.</div>
+  <div class="pill-row">
+    <div class="pill p-m">Myrcene</div>
+    <div class="pill p-li">Limonene</div>
+    <div class="pill p-p">Pinene</div>
+    <div class="pill p-ca">Caryophyllene</div>
+    <div class="pill p-la">Linalool</div>
+  </div>
+</div>
+
+<div class="light-note">
+  <strong>Why Parchment</strong> — Warm off-white stays harmonious with the tobacco base. Pure white would feel clinical. Parchment reads like quality printed matter, reinforcing the editorial zine positioning. Tobacco appears as text color on parchment, creating a closed loop in the system.
+</div>
+
+<!-- ── FULL SUMMARY ── -->
+<div class="sec-label">Full System at a Glance</div>
+
+<div class="sum-grid">
+  <div class="sum-cell">
+    <div class="sum-dot" style="background:#3D3525; border:1px solid #5a5040;"></div>
+    <div class="sum-role">Background</div>
+    <div class="sum-name">Dark Tobacco</div>
+    <div class="sum-hex">#3D3525</div>
+    <div class="sum-desc">Primary canvas. All dark surfaces.</div>
+  </div>
+  <div class="sum-cell">
+    <div class="sum-dot" style="background:#F2EDE3; border:1px solid #8C8679;"></div>
+    <div class="sum-role">Light Surface</div>
+    <div class="sum-name">Parchment</div>
+    <div class="sum-hex">#F2EDE3</div>
+    <div class="sum-desc">Cards, editorial, strain sheets.</div>
+  </div>
+  <div class="sum-cell">
+    <div class="sum-dot" style="background:#8C8679;"></div>
+    <div class="sum-role">Secondary Text</div>
+    <div class="sum-name">Smoke</div>
+    <div class="sum-hex">#8C8679</div>
+    <div class="sum-desc">Captions, labels, dividers.</div>
+  </div>
+  <div class="sum-cell" style="border-top: 2px solid #D4891A;">
+    <div class="sum-dot" style="background:#D4891A;"></div>
+    <div class="sum-role" style="color:#D4891A;">Primary Accent</div>
+    <div class="sum-name">Limonene Amber</div>
+    <div class="sum-hex">#D4891A</div>
+    <div class="sum-desc">CTAs, links, highlights. Also Limonene terpene character.</div>
+  </div>
+  <div class="sum-cell">
+    <div class="sum-dot" style="background:#4A6741;"></div>
+    <div class="sum-role">Terpene Character</div>
+    <div class="sum-name">Myrcene</div>
+    <div class="sum-hex">#4A6741</div>
+    <div class="sum-desc">Forest green. Earthy, sedative.</div>
+  </div>
+  <div class="sum-cell">
+    <div class="sum-dot" style="background:#2E5B6E;"></div>
+    <div class="sum-role">Terpene Character</div>
+    <div class="sum-name">Pinene</div>
+    <div class="sum-hex">#2E5B6E</div>
+    <div class="sum-desc">Spruce teal. Sharp, clear-headed.</div>
+  </div>
+  <div class="sum-cell">
+    <div class="sum-dot" style="background:#7B3F35;"></div>
+    <div class="sum-role">Terpene Character</div>
+    <div class="sum-name">Caryophyllene</div>
+    <div class="sum-hex">#7B3F35</div>
+    <div class="sum-desc">Burnt sienna. Spicy, warming.</div>
+  </div>
+  <div class="sum-cell">
+    <div class="sum-dot" style="background:#6B5B8A;"></div>
+    <div class="sum-role">Terpene Character</div>
+    <div class="sum-name">Linalool</div>
+    <div class="sum-hex">#6B5B8A</div>
+    <div class="sum-desc">Dusty violet. Floral, wind-down.</div>
+  </div>
+</div>
+
+<div class="footer">Prefer · Brand Palette v2.2 · Dark Tobacco Base · 2026</div>
+
+</body>
+</html>

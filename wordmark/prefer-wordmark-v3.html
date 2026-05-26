@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prefer — Wordmark Shortlist v3</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg:        #3D3525;
+    --bg-deep:   #2A2418;
+    --bg-mid:    #322C1D;
+    --parchment: #F2EDE3;
+    --smoke:     #8C8679;
+    --amber:     #D4891A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; word-break: break-word; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Space Mono', monospace;
+    color: var(--parchment);
+    min-height: 100vh;
+    padding: 36px 20px 60px;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.45;
+  }
+
+  .halftone {
+    position: fixed;
+    bottom: -50px; right: -50px;
+    width: 240px; height: 240px;
+    background-image: radial-gradient(circle, var(--smoke) 1px, transparent 1px);
+    background-size: 13px 13px;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+
+  .page-title {
+    font-size: 8px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    padding-bottom: 14px;
+    border-bottom: 1px solid #4e4535;
+    margin-bottom: 10px;
+  }
+  .page-sub {
+    font-size: 8px;
+    color: #5a5040;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 480px;
+  }
+
+  .divider-label {
+    font-size: 8px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #4a4030;
+    padding: 20px 0 10px;
+    border-top: 1px solid #3a3228;
+    margin-top: 16px;
+    margin-bottom: 3px;
+  }
+  .divider-label:first-of-type {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+  }
+
+  .option {
+    background: var(--bg-deep);
+    border-radius: 2px;
+    margin-bottom: 3px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: rise 0.4s forwards;
+  }
+  .option:nth-child(1)  { animation-delay: 0.04s; }
+  .option:nth-child(2)  { animation-delay: 0.10s; }
+  .option:nth-child(3)  { animation-delay: 0.16s; }
+  .option:nth-child(4)  { animation-delay: 0.22s; }
+  .option:nth-child(5)  { animation-delay: 0.28s; }
+  .option:nth-child(6)  { animation-delay: 0.34s; }
+  .option:nth-child(7)  { animation-delay: 0.40s; }
+  .option:nth-child(8)  { animation-delay: 0.46s; }
+  .option:nth-child(9)  { animation-delay: 0.52s; }
+  .option:nth-child(10) { animation-delay: 0.58s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+  .option-top {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .wm-display {
+    flex: 1;
+    padding: 28px 22px;
+    display: flex;
+    align-items: center;
+    border-right: 1px solid #3a3228;
+    min-height: 104px;
+  }
+
+  .wm-display.on-light {
+    background: var(--parchment);
+    border-right-color: #ddd8cc;
+  }
+
+  .wm-meta {
+    width: 155px;
+    flex-shrink: 0;
+    padding: 14px 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .meta-num {
+    font-size: 26px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #3a3228;
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+  .meta-label {
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    line-height: 1.6;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 6px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 1px;
+    margin-top: 6px;
+    font-family: 'Space Mono', monospace;
+  }
+  .badge-keep    { background: var(--amber); color: #1a1000; }
+  .badge-variant { background: var(--bg-mid); color: var(--amber); border: 1px solid #5a3a10; }
+
+  .wm-rationale {
+    padding: 10px 22px 14px;
+    border-top: 1px solid #3a3228;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 18px;
+  }
+
+  .rat-item {
+    font-size: 7.5px;
+    color: #5a5040;
+    line-height: 1.65;
+  }
+  .rat-item strong {
+    display: block;
+    font-size: 7px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-bottom: 2px;
+  }
+
+  /* ── WORDMARK ATOMS ── */
+  .wm {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-size: clamp(44px, 9vw, 66px);
+  }
+
+  /* dark surface */
+  .n   { color: var(--parchment); font-style: normal; }
+  .i   { color: var(--parchment); font-style: italic; }
+  .na  { color: var(--amber);     font-style: normal; }
+  .ia  { color: var(--amber);     font-style: italic; }
+
+  /* light surface */
+  .on-light .n  { color: var(--bg-deep); font-style: normal; }
+  .on-light .i  { color: var(--bg-deep); font-style: italic; }
+  .on-light .na { color: var(--amber);   font-style: normal; }
+  .on-light .ia { color: var(--amber);   font-style: italic; }
+
+  /* upright amber in italic context */
+  .na-in-italic { color: var(--amber); font-style: normal; }
+  .on-light .na-in-italic { color: var(--amber); font-style: normal; }
+
+  .footer {
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #4a4030;
+    text-align: center;
+    padding-top: 22px;
+    margin-top: 24px;
+    border-top: 1px solid #4e4535;
+  }
+</style>
+</head>
+<body>
+<div class="halftone"></div>
+
+<div class="page-title">Prefer — Wordmark Shortlist v3</div>
+<div class="page-sub">Five kept options plus two new variants. Each pair sits together so you can compare original and variation side by side.</div>
+
+<!-- ── OPTION 01 + VARIANT ── -->
+<div class="divider-label">Option 01 family — upright base, italic amber R</div>
+
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display">
+      <div class="wm">
+        <span class="n">p</span><span class="ia">r</span><span class="n">efer</span>
+      </div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">01</div>
+      <div class="meta-label">Upright word<br>First R italic amber
+        <div class="badge badge-keep">Keep</div>
+      </div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>The read</strong>Plain "p" then the amber italic "r" hits immediately. Eye reads "reefer" forward from that point. Hidden in plain sight.</div>
+    <div class="rat-item"><strong>The feel</strong>Confident, deliberate. The upright word makes the italic "r" feel like a choice, not an accident.</div>
+  </div>
+</div>
+
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display">
+      <div class="wm">
+        <span class="i">p</span><span class="na-in-italic">r</span><span class="i">efer</span>
+      </div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">01v</div>
+      <div class="meta-label">Full italic word<br>R upright amber
+        <div class="badge badge-variant">Variant</div>
+      </div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>The inversion</strong>Everything flows italic, the upright amber "r" stands against the current. Form and color both break at the same letter — double contrast on one character.</div>
+    <div class="rat-item"><strong>The feel</strong>More tension than 01. The upright "r" feels stubborn, like it's holding its ground. That personality fits the connoisseur positioning well.</div>
+  </div>
+</div>
+
+<!-- ── OPTION 06 + VARIANT ── -->
+<div class="divider-label">Option 06 family — full italic, amber accent cluster</div>
+
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display">
+      <div class="wm">
+        <span class="i">p</span><span class="ia">r</span><span class="i">efer</span>
+      </div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">06</div>
+      <div class="meta-label">Full italic<br>First R amber
+        <div class="badge badge-keep">Keep</div>
+      </div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>The read</strong>Everything flows in italic rhythm, amber "r" breaks the color without breaking the form. Reefer nod lands softer but the overall wordmark feels most cohesive.</div>
+    <div class="rat-item"><strong>The feel</strong>The most brand-mature of the set. Editorial, refined, the kind of wordmark that reads well at any size.</div>
+  </div>
+</div>
+
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display">
+      <div class="wm">
+        <span class="ia">p</span><span class="ia">r</span><span class="ia">e</span><span class="i">fer</span>
+      </div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">06v</div>
+      <div class="meta-label">Full italic<br>P R E in amber
+        <div class="badge badge-variant">Variant</div>
+      </div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>The read</strong>"pre" glows in amber then fades to parchment on "fer." Your eye and ear both land on the "pree" sound — nudging toward "preefer" phonetically while "ree" is visually inside the amber cluster.</div>
+    <div class="rat-item"><strong>The feel</strong>More expressive than 06. The amber cluster feels like an emphasis mark, like bolding a syllable in speech. Slightly bolder, slightly more playful.</div>
+  </div>
+</div>
+
+<!-- ── OPTION 08 ── -->
+<div class="divider-label">Option 08 — full italic, R upright amber (double contrast)</div>
+
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display">
+      <div class="wm">
+        <span class="i">p</span><span class="na-in-italic">r</span><span class="i">efer</span>
+      </div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">08</div>
+      <div class="meta-label">Full italic<br>R upright amber
+        <div class="badge badge-keep">Keep</div>
+      </div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>The contrast</strong>Every letter flows italic except the amber "r" which stands upright. Two kinds of contrast at once — form and color — both on the same letter.</div>
+    <div class="rat-item"><strong>Note</strong>This is the same as 01v but worth keeping separate since it reads differently depending on whether you're comparing it to 01 or 06.</div>
+  </div>
+</div>
+
+<!-- ── LIGHT SURFACE CHECKS ── -->
+<div class="divider-label">Light surface — all five on parchment</div>
+
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display on-light">
+      <div class="wm"><span class="n">p</span><span class="ia">r</span><span class="n">efer</span></div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">01</div>
+      <div class="meta-label">On parchment</div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>Result</strong>Clean and strong. Dark upright text, amber italic "r" lands clearly. Best contrast ratio of the five on light.</div>
+    <div class="rat-item"><strong>Verdict</strong>Most versatile. Works at any size on both surfaces. The go-to for UI and app contexts.</div>
+  </div>
+</div>
+
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display on-light">
+      <div class="wm"><span class="i">p</span><span class="na-in-italic">r</span><span class="i">efer</span></div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">01v</div>
+      <div class="meta-label">On parchment</div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>Result</strong>Dark italic word with upright amber "r." The contrast between italic dark text and upright amber is striking on parchment. The tension reads clearly.</div>
+    <div class="rat-item"><strong>Verdict</strong>Strong on light. Slightly more dramatic than 01 on this surface.</div>
+  </div>
+</div>
+
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display on-light">
+      <div class="wm"><span class="i">p</span><span class="ia">r</span><span class="i">efer</span></div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">06</div>
+      <div class="meta-label">On parchment</div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>Result</strong>Full italic dark word, amber "r" glows warmly. The most editorial feeling on parchment. Reads like a magazine title.</div>
+    <div class="rat-item"><strong>Verdict</strong>Best for editorial, print, and long-form content headers.</div>
+  </div>
+</div>
+
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display on-light">
+      <div class="wm"><span class="ia">p</span><span class="ia">r</span><span class="ia">e</span><span class="i">fer</span></div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">06v</div>
+      <div class="meta-label">On parchment</div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>Result</strong>The amber "pre" cluster reads as a warm glow fading into dark "fer." On parchment this feels very natural, almost like sunlight hitting the front of the word.</div>
+    <div class="rat-item"><strong>Verdict</strong>Most expressive on parchment. Could be the hero version for the landing page header.</div>
+  </div>
+</div>
+
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display on-light">
+      <div class="wm"><span class="i">p</span><span class="na-in-italic">r</span><span class="i">efer</span></div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">08</div>
+      <div class="meta-label">On parchment</div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>Result</strong>Same as 01v on parchment. The double contrast of upright amber "r" against italic dark text is the sharpest visual moment of the five.</div>
+    <div class="rat-item"><strong>Verdict</strong>Most attention-grabbing on light. Good for hero moments where you want the wordmark to command the page.</div>
+  </div>
+</div>
+
+<div class="footer">Prefer · Wordmark Shortlist v3 · 2026 — Five options, two new variants</div>
+
+</body>
+</html>

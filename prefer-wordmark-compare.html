@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prefer — Wordmark Exploration</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg:        #3D3525;
+    --bg-deep:   #2A2418;
+    --bg-mid:    #322C1D;
+    --parchment: #F2EDE3;
+    --smoke:     #8C8679;
+    --amber:     #D4891A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; word-break: break-word; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Space Mono', monospace;
+    color: var(--parchment);
+    min-height: 100vh;
+    padding: 36px 20px 60px;
+  }
+
+  /* grain */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.45;
+  }
+
+  .halftone {
+    position: fixed;
+    bottom: -50px; right: -50px;
+    width: 240px; height: 240px;
+    background-image: radial-gradient(circle, var(--smoke) 1px, transparent 1px);
+    background-size: 13px 13px;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+
+  /* page header */
+  .page-title {
+    font-size: 8px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-bottom: 4px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #4e4535;
+  }
+  .page-sub {
+    font-size: 8px;
+    color: #5a5040;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    margin-top: 10px;
+    max-width: 480px;
+  }
+
+  /* option card */
+  .option {
+    background: var(--bg-deep);
+    border-radius: 2px;
+    margin-bottom: 3px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: rise 0.4s forwards;
+  }
+  .option:nth-child(1) { animation-delay: 0.05s; }
+  .option:nth-child(2) { animation-delay: 0.12s; }
+  .option:nth-child(3) { animation-delay: 0.19s; }
+  .option:nth-child(4) { animation-delay: 0.26s; }
+  .option:nth-child(5) { animation-delay: 0.33s; }
+  .option:nth-child(6) { animation-delay: 0.40s; }
+  .option:nth-child(7) { animation-delay: 0.47s; }
+  .option:nth-child(8) { animation-delay: 0.54s; }
+  .option:nth-child(9) { animation-delay: 0.61s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+  .option-top {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* wordmark display area */
+  .wm-display {
+    flex: 1;
+    padding: 28px 24px;
+    display: flex;
+    align-items: center;
+    border-right: 1px solid #3a3228;
+    min-height: 110px;
+  }
+
+  /* meta panel */
+  .wm-meta {
+    width: 160px;
+    flex-shrink: 0;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .meta-num {
+    font-size: 28px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #3a3228;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .meta-label {
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    line-height: 1.5;
+  }
+
+  /* rationale strip */
+  .wm-rationale {
+    padding: 10px 24px 14px;
+    border-top: 1px solid #3a3228;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+  }
+
+  .rat-item {
+    font-size: 7.5px;
+    color: #5a5040;
+    line-height: 1.65;
+  }
+  .rat-item strong {
+    display: block;
+    font-size: 7px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-bottom: 2px;
+  }
+
+  /* recommended badge */
+  .badge {
+    display: inline-block;
+    font-size: 6.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 1px;
+    margin-left: 8px;
+    vertical-align: middle;
+    font-family: 'Space Mono', monospace;
+  }
+  .badge-current  { background: #3a3228; color: var(--smoke); }
+  .badge-strong   { background: var(--amber); color: #1a1000; }
+  .badge-new      { background: var(--bg-mid); color: var(--amber); border: 1px solid var(--amber); }
+
+  /* divider label */
+  .divider-label {
+    font-size: 8px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #4a4030;
+    padding: 20px 0 10px;
+    border-top: 1px solid #3a3228;
+    margin-top: 20px;
+    margin-bottom: 3px;
+  }
+
+  /* ── WORDMARK STYLES ── */
+  .wm {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  /* sizes */
+  .wm-lg { font-size: clamp(46px, 9vw, 68px); }
+  .wm-md { font-size: clamp(38px, 7vw, 56px); }
+
+  /* color options */
+  .wm .plain    { color: var(--parchment); }
+  .wm .acc      { color: var(--amber); }
+  .wm .acc-it   { color: var(--amber); font-style: italic; }
+  .wm .dim      { color: var(--smoke); }
+
+  /* option-specific overrides */
+
+  /* accent diacritic via position:relative + ::after */
+  .acc-mark {
+    position: relative;
+    display: inline-block;
+    color: var(--amber);
+  }
+  .acc-mark::after {
+    content: '́';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.5em;
+    color: var(--amber);
+    line-height: 1;
+  }
+
+  /* underline accent */
+  .acc-under {
+    color: var(--amber);
+    text-decoration: underline;
+    text-decoration-color: var(--amber);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+  }
+
+  /* split color */
+  .wm-split .p1 { color: var(--parchment); }
+  .wm-split .p2 { color: var(--amber); }
+
+  /* bold accent */
+  .acc-bold {
+    color: var(--amber);
+    font-weight: 700;
+  }
+
+  /* outline accent */
+  .acc-outline {
+    -webkit-text-stroke: 1.5px var(--amber);
+    color: transparent;
+  }
+
+  /* on parchment surface */
+  .wm-display.on-light {
+    background: var(--parchment);
+    border-right-color: #ddd8cc;
+  }
+  .on-light .plain  { color: var(--bg); }
+  .on-light .acc    { color: var(--amber); }
+  .on-light .acc-it { color: var(--amber); font-style: italic; }
+  .on-light .acc-bold { color: var(--amber); font-weight: 700; }
+  .on-light .acc-under { color: var(--bg); text-decoration-color: var(--amber); }
+  .on-light .acc-outline { -webkit-text-stroke-color: var(--amber); }
+  .on-light .acc-mark { color: var(--amber); }
+  .on-light .dim { color: #8C8679; }
+  .on-light .p1 { color: var(--bg); }
+
+  /* footer */
+  .footer {
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #4a4030;
+    text-align: center;
+    padding-top: 24px;
+    margin-top: 20px;
+    border-top: 1px solid #4e4535;
+  }
+</style>
+</head>
+<body>
+<div class="halftone"></div>
+
+<div class="page-title">Prefer — Wordmark Accent Exploration</div>
+<div class="page-sub">Each option explores a different letter or technique for the accent. The key question: which letter creates the most meaningful double-read? Accenting "r" hides "reefer" inside the word. Accenting "e" nudges the pronunciation toward "preefer." Both are more intentional than accenting "f."</div>
+
+<!-- ── SECTION: R ACCENTS ── -->
+<div class="divider-label">Accenting the R — hides "reefer" inside "prefer"</div>
+
+<!-- 01: first r, italic amber -->
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display">
+      <div class="wm wm-lg">
+        <span class="plain">p</span><span class="acc-it">r</span><span class="plain">efe</span><span class="plain">r</span>
+      </div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">01</div>
+      <div class="meta-label">First R<br>Italic Amber<span class="badge badge-new">New</span></div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>The double-read</strong>Once your eye catches the amber "r", it starts reading "reefer" forward from that point. Hidden in plain sight.</div>
+    <div class="rat-item"><strong>Why it works</strong>The italic serif "r" in Playfair has a distinctive curved leg. Starting the word with a plain "p" makes the amber "r" land harder as the first real accent.</div>
+  </div>
+</div>
+
+<!-- 02: first r, amber upright -->
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display">
+      <div class="wm wm-lg">
+        <span class="plain">p</span><span class="acc">r</span><span class="plain">efer</span>
+      </div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">02</div>
+      <div class="meta-label">First R<br>Amber Upright</div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>The double-read</strong>Same reefer nod as 01 but the upright r feels more integrated, less stylistic, more like a typographic marker than a design flourish.</div>
+    <div class="rat-item"><strong>Trade-off</strong>Less visual drama than the italic version. The color does the work, not the form.</div>
+  </div>
+</div>
+
+<!-- 03: last r, italic amber -->
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display">
+      <div class="wm wm-lg">
+        <span class="plain">prefe</span><span class="acc-it">r</span>
+      </div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">03</div>
+      <div class="meta-label">Last R<br>Italic Amber</div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>The double-read</strong>The eye reads the full word first, then the amber "r" at the end acts like a punctuation mark. Subtle, almost a signature.</div>
+    <div class="rat-item"><strong>Trade-off</strong>The reefer connection is weaker here because "reefer" reads left to right. The last letter doesn't trigger the same hidden-word effect.</div>
+  </div>
+</div>
+
+<!-- ── SECTION: E ACCENTS ── -->
+<div class="divider-label">Accenting the E — nudges pronunciation toward "preefer"</div>
+
+<!-- 04: first e, italic amber -->
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display">
+      <div class="wm wm-lg">
+        <span class="plain">pr</span><span class="acc-it">e</span><span class="plain">fer</span>
+      </div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">04</div>
+      <div class="meta-label">First E<br>Italic Amber<span class="badge badge-strong">Strong</span></div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>The double-read</strong>Your brain reads it like "préfer" with a French accent mark. It phonetically signals "preefer" without saying it. The most linguistically clever option.</div>
+    <div class="rat-item"><strong>Why it works</strong>The italic "e" in Playfair Display has a distinctive angled aperture that reads almost like an accent mark itself. The amber color amplifies that.</div>
+  </div>
+</div>
+
+<!-- 05: first e, diacritic mark -->
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display">
+      <div class="wm wm-lg">
+        <span class="plain">pr</span><span class="acc-mark">e</span><span class="plain">fer</span>
+      </div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">05</div>
+      <div class="meta-label">First E<br>Diacritic Mark</div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>The double-read</strong>Most literal version of the "préfer" idea. Adds an actual accent mark above the e. Immediately signals the pronunciation is intentional.</div>
+    <div class="rat-item"><strong>Trade-off</strong>Can read as trying too hard, or feel European in a way that doesn't fit a Canadian cannabis brand. Better as an editorial element than the primary wordmark.</div>
+  </div>
+</div>
+
+<!-- ── SECTION: F ACCENTS (original) ── -->
+<div class="divider-label">Accenting the F — original approach, for comparison</div>
+
+<!-- 06: f italic amber (original) -->
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display">
+      <div class="wm wm-lg">
+        <span class="plain">pre</span><span class="acc-it">f</span><span class="plain">er</span>
+      </div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">06</div>
+      <div class="meta-label">F Italic Amber<span class="badge badge-current">Current</span></div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>The original</strong>Where we started. Visually strong, good use of the amber accent color. But the "f" doesn't create a meaningful double-read the way "r" or "e" does.</div>
+    <div class="rat-item"><strong>Honest assessment</strong>It looks intentional but the deeper meaning isn't really there. The "reefer" connection requires explanation rather than being self-evident.</div>
+  </div>
+</div>
+
+<!-- ── SECTION: OTHER IDEAS ── -->
+<div class="divider-label">Other directions — split, bold, structural</div>
+
+<!-- 07: pre + fer split -->
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display">
+      <div class="wm wm-lg wm-split">
+        <span class="p1">pre</span><span class="p2">fer</span>
+      </div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">07</div>
+      <div class="meta-label">Split: pre / fer</div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>The read</strong>"fer" is Latin for "to carry" or "to bear." Combined with "pre" it reads as "to carry preference" or "what you bear in mind." Unexpected depth for Latin-aware readers.</div>
+    <div class="rat-item"><strong>Trade-off</strong>Most people won't see the Latin. But the visual split is clean and the amber on "fer" naturally draws the eye to the end of the word.</div>
+  </div>
+</div>
+
+<!-- 08: p outline + refer -->
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display">
+      <div class="wm wm-lg">
+        <span class="acc-outline">p</span><span class="acc">refer</span>
+      </div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">08</div>
+      <div class="meta-label">Outline P<br>+ Amber "refer"</div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>The double-read</strong>The most overt version. "refer" sits inside "prefer" in full amber. Anyone who looks at it sees it immediately. Less subtle, more direct.</div>
+    <div class="rat-item"><strong>Also note</strong>"refer" as in referral, word of mouth, trusted recommendation. Cannabis is a heavily referral-driven culture. That meaning stacks on top of the reefer nod.</div>
+  </div>
+</div>
+
+<!-- 09: on light surface, option 01 -->
+<div class="divider-label">Best candidate on light surface — option 01</div>
+<div class="option">
+  <div class="option-top">
+    <div class="wm-display on-light">
+      <div class="wm wm-lg">
+        <span class="plain">p</span><span class="acc-it">r</span><span class="plain">efer</span>
+      </div>
+    </div>
+    <div class="wm-meta">
+      <div class="meta-num">01</div>
+      <div class="meta-label">On Parchment<br>Light Surface Check</div>
+    </div>
+  </div>
+  <div class="wm-rationale">
+    <div class="rat-item"><strong>Why this matters</strong>The wordmark needs to work on both dark tobacco and parchment surfaces. Amber holds well on both.</div>
+    <div class="rat-item"><strong>Result</strong>Clean. The amber italic "r" reads clearly on parchment. No contrast issues.</div>
+  </div>
+</div>
+
+<div class="footer">Prefer · Wordmark Exploration · 2026 — Pick your accent, pick your meaning</div>
+
+</body>
+</html>
